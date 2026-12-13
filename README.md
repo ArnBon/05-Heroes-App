@@ -72,4 +72,14 @@ export default defineConfig([
   },
 ])
 
+#Heroes APP
+## Levantar desarrollo
+
+//#1.- Clonar el repositorio.
+//#2.- Crear/editar .env a partir de .env.template.
+//#3.- Ejecutar npm install para instalar dependencias.
+//#4.- Ejecutar npm run dev para iniciar el servidor de desarrollo (recordando tener el backend corriendo).
 ```
+
+
+

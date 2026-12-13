@@ -1,15 +1,27 @@
 import { Filter, Heart } from "lucide-react"
+
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CustomJumbotrom } from "@/components/custom/CustomJumbotrom"
 import { HeroStats } from "@/heroes/components/HeroStats"
 import { HeroGrid } from "@/heroes/components/HeroGrid"
-import { useState } from "react"
 import { CustomPagination } from "@/components/custom/CustomPagination"
+import { getHeroesByPage } from "@/heroes/actions/get-heroes-by-page.action"
+import { useEffect, useState } from "react"
 
 
 export const HomePage = () => {
   const [activeTab, setActiveTab] = useState<'all' | 'favorites' | 'heroes' | 'villains'>('all');
+
+  useEffect(() => {
+    getHeroesByPage().then(( heroes ) => {
+      console.log({ heroes });
+    });
+  }, []); //no se hace el useEffect porque la peticion se duplica cada que se reinice la pagina  
+  
+ 
+    
+  
 
   return (
     <>
