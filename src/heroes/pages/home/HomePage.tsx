@@ -6,18 +6,25 @@ import { CustomJumbotrom } from "@/components/custom/CustomJumbotrom"
 import { HeroStats } from "@/heroes/components/HeroStats"
 import { HeroGrid } from "@/heroes/components/HeroGrid"
 import { CustomPagination } from "@/components/custom/CustomPagination"
-import { getHeroesByPage } from "@/heroes/actions/get-heroes-by-page.action"
+import { getHeroesByPageAction } from "@/heroes/actions/get-heroes-by-page.action"
 import { useEffect, useState } from "react"
+import { useQuery } from "@tanstack/react-query"
 
 
 export const HomePage = () => {
   const [activeTab, setActiveTab] = useState<'all' | 'favorites' | 'heroes' | 'villains'>('all');
 
-  useEffect(() => {
-    getHeroesByPage().then(( heroes ) => {
-      console.log({ heroes });
-    });
-  }, []); //no se hace el useEffect porque la peticion se duplica cada que se reinice la pagina  
+  const { data } = useQuery({
+    queryKey: ['heroes'],
+    queryFn: () => getHeroesByPageAction(),
+    staleTime: 1000*60*5, // 5 minutos
+  });
+  
+  // useEffect(() => {
+  //   getHeroesByPageAction().then(( heroes ) => {
+  //     console.log({ heroes });
+  //   });
+  // }, []); //no se hace el useEffect porque la peticion al servidor se duplica cada que se este navegando por el menu por ejemplo para eso se usa TankStank  
   
  
     

@@ -1,7 +1,7 @@
 import { heroApi} from '../api/hero.api';
 
-export const getHeroesByPage = async () => {
-    const response = await heroApi.get('/');
-  return response.data 
-  
+export const getHeroesByPageAction = async () => {   
+    const {data} = await heroApi.get(`/`);
+    console.log({data})
+  return data   
 }
