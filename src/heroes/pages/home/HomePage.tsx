@@ -1,3 +1,5 @@
+import {  useState } from "react"
+import { useQuery } from "@tanstack/react-query"
 import { Filter, Heart } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
@@ -7,8 +9,6 @@ import { HeroStats } from "@/heroes/components/HeroStats"
 import { HeroGrid } from "@/heroes/components/HeroGrid"
 import { CustomPagination } from "@/components/custom/CustomPagination"
 import { getHeroesByPageAction } from "@/heroes/actions/get-heroes-by-page.action"
-import { useEffect, useState } from "react"
-import { useQuery } from "@tanstack/react-query"
 
 
 export const HomePage = () => {
@@ -19,17 +19,8 @@ export const HomePage = () => {
     queryFn: () => getHeroesByPageAction(),
     staleTime: 1000*60*5, // 5 minutos
   });
-  
-  // useEffect(() => {
-  //   getHeroesByPageAction().then(( heroes ) => {
-  //     console.log({ heroes });
-  //   });
-  // }, []); //no se hace el useEffect porque la peticion al servidor se duplica cada que se este navegando por el menu por ejemplo para eso se usa TankStank  
-  
+  console.log({data});
  
-    
-  
-
   return (
     <>
       <>
