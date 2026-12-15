@@ -14,12 +14,12 @@ import { getHeroesByPageAction } from "@/heroes/actions/get-heroes-by-page.actio
 export const HomePage = () => {
   const [activeTab, setActiveTab] = useState<'all' | 'favorites' | 'heroes' | 'villains'>('all');
 
-  const { data } = useQuery({
+  const { data: heroesResponse } = useQuery({
     queryKey: ['heroes'],
     queryFn: () => getHeroesByPageAction(),
     staleTime: 1000*60*5, // 5 minutos
   });
-  console.log({data});
+  console.log({heroesResponse});
  
   return (
     <>
@@ -36,7 +36,7 @@ export const HomePage = () => {
           {/* <SearchControls></SearchControls> */}
 
         {/* Tabs */}
-        <Tabs value="activeTab" className="mb-8">
+        <Tabs value={activeTab} className="mb-8">
           <TabsList className="grid w-full grid-cols-4">
             <TabsTrigger value="all" onClick={() => setActiveTab('all')}>All Characters (16)</TabsTrigger>
 
@@ -57,25 +57,25 @@ export const HomePage = () => {
 
           <TabsContent value = "all">
           {/* Mostrar todos los personajes */}
-          <HeroGrid></HeroGrid>
+          <HeroGrid heroes={ heroesResponse ?.heroes ?? [] } />
           </TabsContent>
 
 
           <TabsContent value = "favorites">
           {/* Mostrar todos los personajes favoritos */}
-          <HeroGrid></HeroGrid>
+          <HeroGrid heroes={[]}></HeroGrid>
           </TabsContent>
 
 
           <TabsContent value = "heroes">
           {/* Mostrar todos los héroes */}
-          <HeroGrid></HeroGrid>
+          <HeroGrid heroes={[]}></HeroGrid>
           </TabsContent>
 
 
           <TabsContent value = "villains">
           {/* Mostrar todos los Villanos */}
-          <HeroGrid></HeroGrid>
+          <HeroGrid heroes={[]}></HeroGrid>
           </TabsContent>
 
 
@@ -96,7 +96,7 @@ export const HomePage = () => {
         </div>
 
         {/* Character Grid */}
-        <HeroGrid></HeroGrid> 
+        <HeroGrid heroes={[]}></HeroGrid> 
 
         {/* Pagination */}
         <CustomPagination totalPages={5}></CustomPagination>
