@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, Navigate } from 'react-router';
 import { AdminPage } from "@/admin/pages/AdminPage";
 import { HeroPage } from "@/heroes/pages/hero/HeroPage";
 import { HomePage } from "@/heroes/pages/home/HomePage";
@@ -22,7 +22,7 @@ export const appRouter = createBrowserRouter([
         element: <HomePage />
     },
     {
-        path: 'heroes/1',
+        path: 'heroes/:idSlug',
         element: <HeroPage />
     },
     {
@@ -33,6 +33,12 @@ export const appRouter = createBrowserRouter([
 	    </Suspense>
         )            
     },
+    {
+        path: '*',
+        // element: <h1>404</h1>,
+        element: <Navigate to="/" />,
+        //aqui deberia darle la ruta de la navegacion de esa imagen es decir llevarlo a la informacion mas completa o detalle como sea 
+      },
 
         ],
     },
