@@ -1,7 +1,8 @@
-import {  useState } from "react"
+
+import { useMemo } from "react"
+import { useSearchParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
 import { Filter, Heart } from "lucide-react"
-
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CustomJumbotrom } from "@/components/custom/CustomJumbotrom"
@@ -12,8 +13,23 @@ import { getHeroesByPageAction } from "@/heroes/actions/get-heroes-by-page.actio
 
 
 export const HomePage = () => {
-  const [activeTab, setActiveTab] = useState<'all' | 'favorites' | 'heroes' | 'villains'>('all');
+  const [searchParams, setSearchParams] = useSearchParams();
+  console.log(searchParams); // Instancia de URLSearchParams (ej. size: 0 si no hay params)
+  console.log('Página', searchParams.get('page'));   // string | null (ej. "1")
+  console.log(searchParams.get('offset')); // string | null (ej. "100")
 
+  // 1. Obtener el query parameter 'tab' (si no viene, por defecto es 'all')
+  const activeTab = searchParams.get('tab') ?? 'all';
+
+  // 2. Validar que el valor en la URL sea uno de los permitidos
+  const selectedTab = useMemo(() => {
+    const validTabs = ['all', 'favorites', 'heroes', 'villains'];
+    return validTabs.includes(activeTab) ? activeTab : 'all';
+  }, [activeTab]);
+
+  
+  
+  
   const { data: heroesResponse } = useQuery({
     queryKey: ['heroes'],
     queryFn: () => getHeroesByPageAction(),
@@ -36,21 +52,50 @@ export const HomePage = () => {
           {/* <SearchControls></SearchControls> */}
 
         {/* Tabs */}
-        <Tabs value={activeTab} className="mb-8">
+        <Tabs value={selectedTab} className="mb-8">
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="all" onClick={() => setActiveTab('all')}>All Characters (16)</TabsTrigger>
+             <TabsTrigger value="all" onClick={() =>
+         setSearchParams((prev) => {
+          prev.set('tab', 'all');
+          return prev;
+        })
+      }
+    >
+      All Characters
+    </TabsTrigger>
 
 
-            <TabsTrigger value="favorites" className="flex items-center gap-2" onClick={() => setActiveTab('favorites')}>
-              <Heart className="h-4 w-4" />
-              Favorites (3)
-            </TabsTrigger>
+            <TabsTrigger value="favorites" onClick={() => 
+          setSearchParams((prev) => {
+            prev.set('tab','favorites');
+            return prev;
+          })
+        }
+        >
+          Favorites
+        </TabsTrigger>
 
 
-            <TabsTrigger value="heroes" onClick={() => setActiveTab('heroes')}>Heroes (12)</TabsTrigger>
+            <TabsTrigger value="heroes" onClick={() =>
+        setSearchParams((prev) => {
+          prev.set('tab','heroes');
+          return prev
+        })
+        }
+        >
+          Heroes
+        </TabsTrigger>
 
 
-            <TabsTrigger value="villains" onClick={() => setActiveTab('villains')}>Villains (2)</TabsTrigger>
+            <TabsTrigger value="villains" onClick={() =>
+        setSearchParams((prev) => {
+          prev.set('tab','villains');
+          return prev
+        })
+        }
+        >
+          Villains
+        </TabsTrigger>
 
 
           </TabsList>
