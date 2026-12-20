@@ -1,36 +1,56 @@
-import {  ChevronLeft, ChevronRight, MoreHorizontal } from 'lucide-react'
-import { Button } from '../ui/button'
+import { useSearchParams } from 'react-router';
 
 interface Props {
     totalPages: number;
 }
 
 export const CustomPagination = ({totalPages}: Props) => {
-    const page = 2 as number;
+    const [searchParams, setSearchParams] = useSearchParams();
+
+    const queryPage = searchParams.get('page') ?? '1';
+    const page = isNaN(+queryPage) ? 1 : +queryPage;
+
+    const handlePageChange = (newPage: number) => {
+      if (newPage < 1 || newPage > totalPages) return;
+      
+      setSearchParams((prev) => {
+        prev.set('page', newPage.toString());
+        return prev;
+      });
+    };
 
   return (
-      <div className="flex items-center gap-2">
+      <div className="flex items-center justify-center gap-2 mt-6">
           {/* Botón Anterior */}
-          <Button variant="outline" size="sm" disabled={page === 2}>
-            <ChevronLeft className='h-4 w-4' />
+          <button 
+                  disabled = { page === 1 }
+                  onClick={() => handlePageChange(page -1)}
+                 className="px-3 py-1 border rounded disabled:opacity-50 cursor-pointer" >            
             Previous
-          </Button>
+          </button>
 
           {/* Generación dinámica de botones de página */}
-          {Array.from({ length: totalPages }).map((_, index) => (
-            <Button           
-              key={index}
-              variant={page === index + 1 ? 'default' : 'outline'}
-              size="sm"              
-            >
-              {index + 1}              
-            </Button>          
-        ))}
+          {Array.from({ length: totalPages }).map((_, index) => {
+            const pageNumber = index + 1;
+            const isActive = page === pageNumber;
+            return (
+            <button           
+              key={pageNumber}
+              onClick={() => handlePageChange(pageNumber)}
+              className={`px-3 py-1 border rounded  cursor-pointer ${
+              isActive ? 'bg-black text-white' : 'bg-white text-black'
+            }`}              
+           >
+              {pageNumber}              
+            </button>
+            )          
+        })}
           {/* Botón Siguiente */}
-          <Button variant="outline" size="sm" disabled={page === totalPages}>
-            Next
-            <ChevronRight className='h-4 w-4' />
-          </Button>
+          <button disabled={page === totalPages}
+                  onClick={() => handlePageChange(page + 1)}
+                  className="px-3 py-1 border rounded disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+                  Next            
+          </button>
     </div>
   );
 };

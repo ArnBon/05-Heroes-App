@@ -16,8 +16,12 @@ export const HomePage = () => {
 
   // 1. Obtener el query parameter 'tab' (si no viene, por defecto es 'all')
   const activeTab = searchParams.get('tab') ?? 'all';
+
   const page = searchParams.get('page') ?? '1';
   const limit = searchParams.get('limit') ?? '6'
+
+  const pageNumber = isNaN(+page) ? 1 : +page;
+  const limitNumber = isNaN(+limit) ? 6 : +limit;
 
   // 2. Validar que el valor en la URL sea uno de los permitidos
   const selectedTab = useMemo(() => {
@@ -29,8 +33,8 @@ export const HomePage = () => {
   
   
   const { data: heroesResponse } = useQuery({
-    queryKey: ['heroes'],// Se parametrizará en la siguiente clase para el caché
-    queryFn: () => getHeroesByPageAction(+page, +limit),
+    queryKey: ['heroes', {page: pageNumber, limit: limitNumber}],
+    queryFn: () => getHeroesByPageAction(pageNumber, limitNumber),
     staleTime: 1000*60*5, // 5 minutos
   });
   
@@ -143,7 +147,7 @@ export const HomePage = () => {
 
         {/* Pagination */}
          <div className="flex items-center justify-center space-x-2">
-        <CustomPagination totalPages={8}></CustomPagination>
+        <CustomPagination totalPages={heroesResponse?.pages ?? 1}/>
          </div>
       </>
     </>
