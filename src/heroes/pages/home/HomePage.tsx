@@ -1,4 +1,3 @@
-
 import { useMemo } from "react"
 import { useSearchParams } from "react-router"
 import { useQuery } from "@tanstack/react-query"
@@ -14,12 +13,11 @@ import { getHeroesByPageAction } from "@/heroes/actions/get-heroes-by-page.actio
 
 export const HomePage = () => {
   const [searchParams, setSearchParams] = useSearchParams();
-  console.log(searchParams); // Instancia de URLSearchParams (ej. size: 0 si no hay params)
-  console.log('Página', searchParams.get('page'));   // string | null (ej. "1")
-  console.log(searchParams.get('offset')); // string | null (ej. "100")
 
   // 1. Obtener el query parameter 'tab' (si no viene, por defecto es 'all')
   const activeTab = searchParams.get('tab') ?? 'all';
+  const page = searchParams.get('page') ?? '1';
+  const limit = searchParams.get('limit') ?? '6'
 
   // 2. Validar que el valor en la URL sea uno de los permitidos
   const selectedTab = useMemo(() => {
@@ -31,11 +29,11 @@ export const HomePage = () => {
   
   
   const { data: heroesResponse } = useQuery({
-    queryKey: ['heroes'],
-    queryFn: () => getHeroesByPageAction(),
+    queryKey: ['heroes'],// Se parametrizará en la siguiente clase para el caché
+    queryFn: () => getHeroesByPageAction(+page, +limit),
     staleTime: 1000*60*5, // 5 minutos
   });
-  console.log({heroesResponse});
+  
  
   return (
     <>
@@ -144,7 +142,9 @@ export const HomePage = () => {
         <HeroGrid heroes={[]}></HeroGrid> 
 
         {/* Pagination */}
-        <CustomPagination totalPages={5}></CustomPagination>
+         <div className="flex items-center justify-center space-x-2">
+        <CustomPagination totalPages={8}></CustomPagination>
+         </div>
       </>
     </>
   )
