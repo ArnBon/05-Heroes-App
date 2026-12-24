@@ -6,10 +6,10 @@ const BASE_URL = import.meta.env.VITE_API_URL;
 export const getHeroesByPageAction = async (
 
 page: number,
-limit: number = 6
+limit: number = 6,
+category: string = 'all' //aqui lo que se hizo fue agrear el parametro de category
 
-): Promise<HeroesResponse> => {
-  console.log({page});
+): Promise<HeroesResponse> => {  
   //validacion contra isNaN
   if(isNaN(page)){
     page = 1
@@ -21,6 +21,7 @@ limit: number = 6
       params: {
         limit: limit,
         offset: (page -1) * limit,
+        category,
       },
     });
 
