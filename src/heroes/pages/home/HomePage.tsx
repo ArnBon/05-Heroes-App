@@ -9,6 +9,9 @@ import { HeroStats } from "@/heroes/components/HeroStats"
 import { HeroGrid } from "@/heroes/components/HeroGrid"
 import { CustomPagination } from "@/components/custom/CustomPagination"
 import { getHeroesByPageAction } from "@/heroes/actions/get-heroes-by-page.action"
+import { useHeroSummary } from "@/heroes/hooks/useHeroSummary"
+import { HeroesResponse } from '../../types/get-heroes.response';
+import { usePaginatedHero } from "@/heroes/hooks/usePaginatedHero"
 
 
 export const HomePage = () => {
@@ -22,6 +25,10 @@ export const HomePage = () => {
 
   const pageNumber = isNaN(+page) ? 1 : +page;
   const limitNumber = isNaN(+limit) ? 6 : +limit;
+
+  //clase 201
+  const { data: summary} = useHeroSummary();
+  const { data: HeroesResponse } = usePaginatedHero(+page, +limit)
 
   // 2. Validar que el valor en la URL sea uno de los permitidos
   const selectedTab = useMemo(() => {
@@ -41,7 +48,7 @@ export const HomePage = () => {
  
   return (
     <>
-      <>
+      
         {/* Header */}
         <CustomJumbotrom title= "Universo de SuperHéroes" description="Descubre, explora y administra super héroes y villanos"></CustomJumbotrom>
 
@@ -57,47 +64,47 @@ export const HomePage = () => {
         <Tabs value={selectedTab} className="mb-8">
           <TabsList className="grid w-full grid-cols-4">
              <TabsTrigger value="all" onClick={() =>
-         setSearchParams((prev) => {
-          prev.set('tab', 'all');
-          return prev;
-        })
-      }
-    >
-      All Characters
-    </TabsTrigger>
+                    setSearchParams((prev) => {
+                      prev.set('tab', 'all');
+                      return prev;
+                    })
+                  }
+                >
+                  All Characters ({summary?.totalHeroes})
+              </TabsTrigger>
 
 
             <TabsTrigger value="favorites" onClick={() => 
-          setSearchParams((prev) => {
-            prev.set('tab','favorites');
-            return prev;
-          })
-        }
-        >
-          Favorites
-        </TabsTrigger>
+                setSearchParams((prev) => {
+                  prev.set('tab','favorites');
+                  return prev;
+                })
+              }
+              >
+                Favorites
+            </TabsTrigger>
 
 
             <TabsTrigger value="heroes" onClick={() =>
-        setSearchParams((prev) => {
-          prev.set('tab','heroes');
-          return prev
-        })
-        }
-        >
-          Heroes
-        </TabsTrigger>
+                setSearchParams((prev) => {
+                  prev.set('tab','heroes');
+                  return prev
+                })
+                }
+                >
+                  Heroes ({summary?.heroCount})
+              </TabsTrigger>
 
 
             <TabsTrigger value="villains" onClick={() =>
-        setSearchParams((prev) => {
-          prev.set('tab','villains');
-          return prev
-        })
-        }
-        >
-          Villains
-        </TabsTrigger>
+                setSearchParams((prev) => {
+                  prev.set('tab','villains');
+                  return prev
+                })
+                }
+                >
+                  Villains ({summary?.villainCount})
+            </TabsTrigger>
 
 
           </TabsList>
@@ -149,7 +156,7 @@ export const HomePage = () => {
          <div className="flex items-center justify-center space-x-2">
         <CustomPagination totalPages={heroesResponse?.pages ?? 1}/>
          </div>
-      </>
+      
     </>
   )
 }
